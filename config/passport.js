@@ -3,11 +3,6 @@ import LocalStrategy from "passport-local";
 import { pool } from "./database.js";
 import bcrypt from "bcryptjs";
 
-// const passport = require("passport");
-// const LocalStrategy = require("passport-local").Strategy;
-// const connection = require("./database");
-// const User = connection.models.User;
-
 // TODO:
 passport.use(
   new LocalStrategy(async (username, password, done) => {

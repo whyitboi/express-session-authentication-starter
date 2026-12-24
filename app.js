@@ -1,7 +1,7 @@
 import express from "express";
 import session from "express-session";
 import pgSession from "connect-pg-simple";
-import router from "./routes/index.js";
+import { router } from "./routes/index.js";
 import "./config/passport.js";
 import { pool } from "./config/database.js";
 import path from "node:path";

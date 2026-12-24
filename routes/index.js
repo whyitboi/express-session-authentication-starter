@@ -80,5 +80,3 @@ router.get("/login-success", (req, res, next) => {
 router.get("/login-failure", (req, res, next) => {
   res.send("You entered the wrong password.");
 });
-
-module.exports = router;
