@@ -8,17 +8,22 @@ import { pool } from "./database.js";
 // const User = connection.models.User;
 
 // TODO:
-export const usePass = passport.use(
+passport.use(
   new LocalStrategy(async (username, password, done) => {
     try {
       const { rows } = await pool.query(
-        "SELECT * FROM users WHERE username = 1$",
+        "SELECT * FROM users WHERE username = $1",
         [username],
       );
       const user = rows[0];
       if (!user) {
         return done(null, false, { message: "Invalid user" });
       }
+      const match = bcrypt.compare(password, user.password);
+      if (!match) {
+        return done(null, false, { message: "Incorrect password" });
+      }
+      return done(null, user);
     } catch (error) {
       return done(error);
     }

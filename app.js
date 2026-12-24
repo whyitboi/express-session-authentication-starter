@@ -1,23 +1,15 @@
 import express from "express";
 import session from "express-session";
 import pgSession from "connect-pg-simple";
-import crypto from "crypto";
-import routes from "./routes";
-import { usePass } from "./config/passport";
-// const express = require('express');
-// const mongoose = require('mongoose');
-// const session = require('express-session');
-// var passport = require('passport');
-// var crypto = require('crypto');
-// var routes = require('./routes');
-// const connection = require('./config/database');
-
-// Package documentation - https://www.npmjs.com/package/connect-mongo
-//const MongoStore = require("connect-mongo")(session);
+import routes from "./routes/index.js";
+import "./config/passport.js";
+import { pool } from "./config/database.js";
+import path from "node:path";
+import passport from "passport";
 
 const sessionStore = pgSession(session);
-// Need to require the entire Passport config module so app.js knows about it
-//require("./config/passport");
+// Need to import the entire Passport config module so app.js knows about it
+//import "./config/passport";
 
 /**
  * -------------- GENERAL SETUP ----------------
@@ -48,7 +40,7 @@ app.use(
  * -------------- PASSPORT AUTHENTICATION ----------------
  */
 
-app.use(usePass.session()); //usePass is the passport config instance from passport.js
+app.use(passport.session());
 
 /**
  * -------------- ROUTES ----------------
