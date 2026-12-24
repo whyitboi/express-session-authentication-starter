@@ -3,6 +3,7 @@ import session from "express-session";
 import pgSession from "connect-pg-simple";
 import crypto from "crypto";
 import routes from "./routes";
+import { usePass } from "./config/passport";
 // const express = require('express');
 // const mongoose = require('mongoose');
 // const session = require('express-session');
@@ -16,33 +17,38 @@ import routes from "./routes";
 
 const sessionStore = pgSession(session);
 // Need to require the entire Passport config module so app.js knows about it
-require("./config/passport");
+//require("./config/passport");
 
 /**
  * -------------- GENERAL SETUP ----------------
  */
 
-// Gives us access to variables set in the .env file via `process.env.VARIABLE_NAME` syntax
-require("dotenv").config();
-
 // Create the Express application
-var app = express();
+const app = express();
 
-app.use(express.json());
+app.set("views", path.join(import.meta.dirname, "views"));
+app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 
 /**
  * -------------- SESSION SETUP ----------------
  */
 
-// TODO
+app.use(
+  session({
+    secret: process.env.SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: new sessionStore({ pool, createTableIfMissing: true }),
+    cookie: { maxAge: 1000 * 60 * 60 }, //1 hr cookie
+  }),
+);
 
 /**
  * -------------- PASSPORT AUTHENTICATION ----------------
  */
 
-app.use(passport.initialize());
-app.use(passport.session());
+app.use(usePass.session()); //usePass is the passport config instance from passport.js
 
 /**
  * -------------- ROUTES ----------------
