@@ -1,9 +1,9 @@
-const router = require("express").Router();
-const passport = require("passport");
-const passwordUtils = require("../lib/passwordUtils");
-const connection = require("../config/database");
-const User = connection.models.User;
+import { Router } from "express";
+import passport from "passport";
+import { pool } from "../config/database.js";
+import { genPassword } from "../lib/passwordUtils.js";
 
+export const router = Router();
 /**
  * -------------- POST ROUTES ----------------
  */
