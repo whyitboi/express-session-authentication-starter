@@ -29,15 +29,18 @@ export const getHome = (req, res) => {
 export const getLogin = (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Login");
 
-  res.render("login", { title: page.text });
+  //read passport messages then clear them
+  const messages = req.session.mesages ?? [];
+  req.session.mesages = [];
+
+  res.render("login", { title: page.text, messages });
 };
 
 export const postLogin = [
   passport.authenticate("local", {
     successRedirect: "/",
-    successMessage: "Successful log in",
     failureRedirect: "/login",
-    failureMessage: "Failed login attempt",
+    failureMessage: true,
   }),
 ];
 
@@ -62,11 +65,11 @@ export const postRegister = [
     }
 
     const user = matchedData(req);
-    const hasedPassword = genPassword(user.password);
+    const hashedPassword = await genPassword(user.password);
 
     await pool.query("INSERT INTO users (username, password) VALUES ($1, $2)", [
       user.username,
-      hasedPassword,
+      hashedPassword,
     ]);
     res.redirect("/"); //
   },

@@ -9,11 +9,13 @@
      <% if(locals.errors){ %>
       <ul>
         <% errors.forEach((error)=>{ %> 
-          <li><% error.msg %></li>
+          <li><%= error.msg %></li>
         <% }) %>
       </ul>
     <% }%>
-
+      <% if(locals.messages?.length ){ %>
+        <p role="alert"<%= messages.at(-1) %>></p>
+      <% }%>
     <h1>Login Page</h1>
     <form method="POST" action="/login">
       <label

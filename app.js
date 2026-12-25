@@ -47,6 +47,12 @@ app.locals.links = [
 
 app.use(passport.session());
 
+//set user name
+app.use((req, res, next) => {
+  res.locals.user = req.user;
+  next();
+});
+
 /**
  * -------------- ROUTES ----------------
  */

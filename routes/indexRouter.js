@@ -9,10 +9,8 @@ export const indexRouter = Router();
  * -------------- POST ROUTES ----------------
  */
 
-// TODO
 indexRouter.post("/login", indexController.postLogin);
 
-// TODO
 indexRouter.post("/register", indexController.postRegister);
 
 /**
