@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title%> Page</title>
+  </head>
+  <body>
+     <% if(errors){ %>
+      <ul>
+        <% errors.forEach((error)=>{ %> 
+          <li><% error %></li>
+        <% }) %>
+      </ul>
+    <% }%>
+
+    <h1>Login Page</h1>
+    <form method="POST" action="/login">
+      <label
+        >Username:
+        <input
+          type="text"
+          name="username"
+          id="username"
+          value="<%= user ? user.username : '' %>"
+      /></label>
+      <br /><br />
+      <label
+        >Password:<input
+          type="password"
+          name="password"
+          id="password"
+          value="<%= user ? user.password : '' %>"
+      /></label>
+      <br /><br />
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

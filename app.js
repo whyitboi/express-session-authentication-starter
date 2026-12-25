@@ -1,7 +1,7 @@
 import express from "express";
 import session from "express-session";
 import pgSession from "connect-pg-simple";
-import { router } from "./routes/index.js";
+import { indexRouter } from "./routes/indexRouter.js";
 import "./config/passport.js";
 import { pool } from "./config/database.js";
 import path from "node:path";
@@ -35,6 +35,11 @@ app.use(
     cookie: { maxAge: 1000 * 60 * 60 }, //1 hr cookie
   }),
 );
+app.locals.links = [
+  { text: "Home", href: "/" },
+  { text: "Login", href: "/login" },
+  { text: "Register", href: "/register" },
+];
 
 /**
  * -------------- PASSPORT AUTHENTICATION ----------------
@@ -47,7 +52,7 @@ app.use(passport.session());
  */
 
 // Imports all of the routes from ./routes/index.js
-app.use(router);
+app.use(indexRouter);
 
 /**
  * -------------- SERVER ----------------
