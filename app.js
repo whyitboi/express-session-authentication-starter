@@ -8,8 +8,6 @@ import path from "node:path";
 import passport from "passport";
 
 const sessionStore = pgSession(session);
-// Need to import the entire Passport config module so app.js knows about it
-//import "./config/passport";
 
 /**
  * -------------- GENERAL SETUP ----------------

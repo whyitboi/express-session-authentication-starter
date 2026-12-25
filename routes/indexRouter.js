@@ -1,7 +1,4 @@
 import { Router } from "express";
-import passport from "passport";
-import { pool } from "../config/database.js";
-import { genPassword } from "../lib/passwordUtils.js";
 import * as indexController from "../controllers/indexController.js";
 
 export const indexRouter = Router();

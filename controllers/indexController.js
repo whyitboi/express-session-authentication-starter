@@ -3,9 +3,6 @@ import { pool } from "../config/database.js";
 import passport from "passport";
 import { genPassword } from "../lib/passwordUtils.js";
 
-const validateUserId = [
-  param("userId").isInt({ min: 1, max: 2145943 }).toInt(),
-];
 const validateUser = [
   body("username")
     .trim()
@@ -14,11 +11,10 @@ const validateUser = [
     .isLength({ min: 3, max: 20 })
     .withMessage("Username must be 3-20 characters"),
   body("password")
-    .trim()
     .notEmpty()
-    .withMessage("password cannot be blank")
+    .withMessage("Password cannot be blank")
     .isStrongPassword()
-    .withMessage("password must be a strong password"),
+    .withMessage("Password must be a strong password"),
 ];
 
 export const getHome = (req, res) => {
@@ -30,7 +26,7 @@ export const getLogin = (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Login");
 
   //read passport messages then clear them
-  const messages = req.session.mesages ?? [];
+  const messages = req.session.messages ?? [];
   req.session.mesages = [];
 
   res.render("login", { title: page.text, messages });
@@ -57,9 +53,9 @@ export const postRegister = [
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).render("login", {
+      return res.status(400).render("register", {
         title: page.text,
-        user: { ...req.body },
+        formData: { username: req.body.username },
         errors: errors.array(),
       });
     }
@@ -67,10 +63,21 @@ export const postRegister = [
     const user = matchedData(req);
     const hashedPassword = await genPassword(user.password);
 
-    await pool.query("INSERT INTO users (username, password) VALUES ($1, $2)", [
-      user.username,
-      hashedPassword,
-    ]);
-    res.redirect("/"); //
+    try {
+      await pool.query(
+        "INSERT INTO users (username, password) VALUES ($1, $2)",
+        [user.username, hashedPassword],
+      );
+    } catch (error) {
+      if (error.code === "23505") {
+        res.render("register", {
+          title: page.text,
+          errors: [{ msg: "Username already taken" }],
+        });
+      }
+      throw error;
+    }
+
+    res.redirect("/login"); //
   },
 ];

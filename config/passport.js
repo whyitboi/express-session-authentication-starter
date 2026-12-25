@@ -3,7 +3,6 @@ import LocalStrategy from "passport-local";
 import { pool } from "./database.js";
 import bcrypt from "bcryptjs";
 
-// TODO:
 passport.use(
   new LocalStrategy(async (username, password, done) => {
     try {
