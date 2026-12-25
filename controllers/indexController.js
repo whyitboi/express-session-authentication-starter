@@ -18,6 +18,10 @@ const validateUser = [
       "Password needs at least 8 characters, with an uppercase letter, lowercaser letter, a number and a symbol",
     ),
 ];
+export const requireAuth = (req, res, next) => {
+  if (req.isAuthnticated()) return next();
+  res.redirect("/login");
+};
 
 export const getHome = (req, res) => {
   const page = req.app.locals.links.find((link) => link.href === "/");
