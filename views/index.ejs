@@ -9,7 +9,7 @@
     <h1>Home</h1>
     <% if(locals.user){ %>
       <p>Welcome <%= locals.user.username %> 
-        <a href="">logout</a></p>
+        <a href="/logout">logout</a></p>
 
    <%  } else { %>
     <p>Please <a href="/register">register</a></p>

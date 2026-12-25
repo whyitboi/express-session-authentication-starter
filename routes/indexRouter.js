@@ -39,22 +39,7 @@ indexRouter.get("/register", indexController.getRegister);
       '<h1>You are not authenticated</h1><p><a href="/login">Login</a></p>',
     );
   }
-});
+});*/
 
 // Visiting this route logs the user out
-router.get("/logout", (req, res, next) => {
-  req.logout((err) => {
-    if (err) return next(err);
-    res.redirect("/protected-route");
-  });
-});
-
-router.get("/login-success", (req, res, next) => {
-  res.send(
-    '<p>You successfully logged in. --> <a href="/protected-route">Go to protected route</a></p>',
-  );
-});
-
-router.get("/login-failure", (req, res, next) => {
-  res.send("You entered the wrong password.");
-});*/
+indexRouter.get("/logout", indexController.getLogout);

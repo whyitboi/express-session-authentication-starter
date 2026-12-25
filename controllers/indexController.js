@@ -1,4 +1,4 @@
-import { validationResult, matchedData, body, param } from "express-validator";
+import { validationResult, matchedData, body } from "express-validator";
 import { pool } from "../config/database.js";
 import passport from "passport";
 import { genPassword } from "../lib/passwordUtils.js";
@@ -14,7 +14,9 @@ const validateUser = [
     .notEmpty()
     .withMessage("Password cannot be blank")
     .isStrongPassword()
-    .withMessage("Password must be a strong password"),
+    .withMessage(
+      "Password needs at least 8 characters, with an uppercase letter, lowercaser letter, a number and a symbol",
+    ),
 ];
 
 export const getHome = (req, res) => {
@@ -27,7 +29,7 @@ export const getLogin = (req, res) => {
 
   //read passport messages then clear them
   const messages = req.session.messages ?? [];
-  req.session.mesages = [];
+  req.session.messages = [];
 
   res.render("login", { title: page.text, messages });
 };
@@ -40,6 +42,12 @@ export const postLogin = [
   }),
 ];
 
+export const getLogout = (req, res) => {
+  req.logout((error) => {
+    if (error) return next(error);
+    res.redirect("/");
+  });
+};
 export const getRegister = (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Register");
 
@@ -70,14 +78,13 @@ export const postRegister = [
       );
     } catch (error) {
       if (error.code === "23505") {
-        res.render("register", {
+        return res.status(409).render("register", {
           title: page.text,
           errors: [{ msg: "Username already taken" }],
         });
       }
       throw error;
     }
-
-    res.redirect("/login"); //
+    res.redirect("/login");
   },
 ];
