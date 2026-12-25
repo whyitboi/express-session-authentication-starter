@@ -1,5 +1,7 @@
 import { validationResult, matchedData, body, param } from "express-validator";
-import { pool } from "../config/database";
+import { pool } from "../config/database.js";
+import passport from "passport";
+import { genPassword } from "../lib/passwordUtils.js";
 
 const validateUserId = [
   param("userId").isInt({ min: 1, max: 2145943 }).toInt(),
@@ -20,20 +22,27 @@ const validateUser = [
 ];
 
 export const getHome = (req, res) => {
-  const page = app.locals.links.find((link) => link.href === "/");
+  const page = req.app.locals.links.find((link) => link.href === "/");
   res.render("index", { title: page.text });
 };
 
 export const getLogin = (req, res) => {
-  const page = app.locals.links.find((link) => link.text === "Login");
+  const page = req.app.locals.links.find((link) => link.text === "Login");
 
   res.render("login", { title: page.text });
 };
 
-export const postLogin = [];
+export const postLogin = [
+  passport.authenticate("local", {
+    successRedirect: "/",
+    successMessage: "Successful log in",
+    failureRedirect: "/login",
+    failureMessage: "Failed login attempt",
+  }),
+];
 
 export const getRegister = (req, res) => {
-  const page = app.locals.links.find((link) => link.text === "Register");
+  const page = req.app.locals.links.find((link) => link.text === "Register");
 
   res.render("register", { title: page.text });
 };
@@ -41,7 +50,7 @@ export const getRegister = (req, res) => {
 export const postRegister = [
   validateUser,
   async (req, res) => {
-    const page = app.locals.links.find((link) => link.href === "/register");
+    const page = req.app.locals.links.find((link) => link.href === "/register");
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -53,10 +62,12 @@ export const postRegister = [
     }
 
     const user = matchedData(req);
-    await pool.query("INSERT INTO users (username, password) VALUES ($1. $2)", [
+    const hasedPassword = genPassword(user.password);
+
+    await pool.query("INSERT INTO users (username, password) VALUES ($1, $2)", [
       user.username,
-      user.password,
+      hasedPassword,
     ]);
-    res.redirect("/", { title: page.text, user }); // should
+    res.redirect("/"); //
   },
 ];

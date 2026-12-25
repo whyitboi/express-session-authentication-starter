@@ -10,10 +10,10 @@ export const indexRouter = Router();
  */
 
 // TODO
-router.post("/login", (req, res, next) => {});
+indexRouter.post("/login", indexController.postLogin);
 
 // TODO
-router.post("/register", (req, res, next) => {});
+indexRouter.post("/register", indexController.postRegister);
 
 /**
  * -------------- GET ROUTES ----------------
@@ -33,7 +33,7 @@ indexRouter.get("/register", indexController.getRegister);
  *
  * Also, look up what behaviour express session has without a maxage set
  */
-router.get("/protected-route", (req, res, next) => {
+/*router.get("/protected-route", (req, res, next) => {
   // This is how you check if a user is authenticated and protect a route.  You could turn this into a custom middleware to make it less redundant
   if (req.isAuthenticated()) {
     res.send(
@@ -62,4 +62,4 @@ router.get("/login-success", (req, res, next) => {
 
 router.get("/login-failure", (req, res, next) => {
   res.send("You entered the wrong password.");
-});
+});*/

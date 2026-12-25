@@ -6,10 +6,10 @@
     <title><%= title%> Page</title>
   </head>
   <body>
-     <% if(errors){ %>
+     <% if(locals.errors){ %>
       <ul>
         <% errors.forEach((error)=>{ %> 
-          <li><% error %></li>
+          <li><% error.msg %></li>
         <% }) %>
       </ul>
     <% }%>
@@ -30,7 +30,6 @@
           type="password"
           name="password"
           id="password"
-          value="<%= user ? user.password : '' %>"
       /></label>
       <br /><br />
       <button type="submit">Submit</button>
